@@ -38,8 +38,8 @@ internal class PartialArchiveParser: NSObject, XADArchiveParserDelegate {
 		guard !isRes else {
 			return
 		}
-		let name = dict[.fileName] as? XADStringProtocol
-		if let encodedName = name?.string(with: parser.encodingName),
+		if let name = dict[.fileName] as? XADStringProtocol,
+		   let encodedName = name.string(with: parser.encodingName),
 		   searchString == encodedName {
 			let handle = try parser.handleForEntry(with: dict, wantChecksum: true)
 			searchResult = try handle.remainingFileContents()
